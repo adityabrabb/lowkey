@@ -1,0 +1,40 @@
+{
+   "name": "chup",
+   "version": "1.0.0",
+   "description": "Hides passwords and keys in any text before you give it to an AI. It understands \"the wifi password is ...\", not only API keys.",
+   "type": "module",
+   "license": "MIT",
+   "author": "adityabrabb",
+   "homepage": "https://github.com/adityabrabb/chup#readme",
+   "repository": {
+      "type": "git",
+      "url": "git+https://github.com/adityabrabb/chup.git"
+   },
+   "bugs": "https://github.com/adityabrabb/chup/issues",
+   "bin": {
+      "chup": "src/cli.js"
+   },
+   "exports": {
+      "types": "./src/index.d.ts",
+      "default": "./src/chup.js"
+   },
+   "files": [
+      "src"
+   ],
+   "engines": {
+      "node": ">=20"
+   },
+   "scripts": {
+      "test": "node --test tests/*.test.js"
+   },
+   "keywords": [
+      "secrets",
+      "redact",
+      "password",
+      "privacy",
+      "llm",
+      "claude-code",
+      "hooks",
+      "cli"
+   ]
+}
