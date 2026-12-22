@@ -1,7 +1,7 @@
 // Every secret has to go. Ordinary words have to stay.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { find, hush } from '../src/chup.js';
+import { find, hush } from '../src/lowkey.js';
 
 // ----- built from parts so that secret scanners ignore this file
 const FAKE = 'abcdefghij0123456789ABCDEFGHIJ0123456789';

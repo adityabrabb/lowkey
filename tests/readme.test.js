@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { hush } from '../src/chup.js';
+import { hush } from '../src/lowkey.js';
 
 test('the README tells the truth', () => {
    const text = readFileSync(new URL('../README.md', import.meta.url), 'utf8');

@@ -1,18 +1,18 @@
-# Chup चुप
+# Lowkey
 
 **Hides passwords and keys in any text, before you give it to an AI.**
 
-*Chup* (the *u* as in *put*) is Hindi for "hush".
+Lowkey, as in: nobody has to know.
 
 ```console
-$ echo "the wifi password is mango-44, ask Rohan" | npx github:adityabrabb/chup
+$ echo "the wifi password is mango-44, ask Rohan" | npx github:adityabrabb/lowkey
 the wifi password is [secret removed], ask Rohan
 ```
 
-Most tools like this know what an API key looks like. Chup also knows how
+Most tools like this know what an API key looks like. Lowkey also knows how
 people write: in a chat, in a table, in a shell command, in an address.
 
-| You wrote | Chup leaves |
+| You wrote | Lowkey leaves |
 |---|---|
 | `my password is Marigold` | `my password is [secret removed]` |
 | `DB_PASS=sunflower` | `DB_PASS=[secret removed]` |
@@ -30,29 +30,29 @@ seed phrases, and every cell below a table heading such as *Password*.
 You need [Node](https://nodejs.org) 20 or newer.
 
 ```sh
-npm install --global github:adityabrabb/chup
+npm install --global github:adityabrabb/lowkey
 
-chup notes.md > clean.md         # a file
-chup --check notes.md            # only say which lines, and exit with 1
-pbpaste | chup | pbcopy          # what you just copied, on a Mac
+lowkey notes.md > clean.md         # a file
+lowkey --check notes.md            # only say which lines, and exit with 1
+pbpaste | lowkey | pbcopy          # what you just copied, on a Mac
 ```
 
 On Windows:
 
 ```powershell
-Get-Clipboard -Raw | chup | Set-Clipboard
+Get-Clipboard -Raw | lowkey | Set-Clipboard
 ```
 
 ## Guard Claude Code
 
-This stops a prompt with a password in it before it is sent. Install Chup as
+This stops a prompt with a password in it before it is sent. Install Lowkey as
 above and add this to `~/.claude/settings.json`:
 
 ```json
 {
   "hooks": {
     "UserPromptSubmit": [
-      { "hooks": [{ "type": "command", "command": "chup --hook" }] }
+      { "hooks": [{ "type": "command", "command": "lowkey --hook" }] }
     ]
   }
 }
@@ -66,7 +66,7 @@ history on your own computer.
 ## In your code
 
 ```js
-import { find, hush } from 'chup';
+import { find, hush } from 'lowkey';
 
 hush('api key: q8w7e6r5t4');            // 'api key: [secret removed]'
 find('hello\npassword: mango-44');      // [2]

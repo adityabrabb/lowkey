@@ -1,22 +1,22 @@
 {
-   "name": "chup",
-   "version": "1.0.0",
+   "name": "lowkey",
+   "version": "1.1.0",
    "description": "Hides passwords and keys in any text before you give it to an AI. It understands \"the wifi password is ...\", not only API keys.",
    "type": "module",
    "license": "MIT",
    "author": "adityabrabb",
-   "homepage": "https://github.com/adityabrabb/chup#readme",
+   "homepage": "https://github.com/adityabrabb/lowkey#readme",
    "repository": {
       "type": "git",
-      "url": "git+https://github.com/adityabrabb/chup.git"
+      "url": "git+https://github.com/adityabrabb/lowkey.git"
    },
-   "bugs": "https://github.com/adityabrabb/chup/issues",
+   "bugs": "https://github.com/adityabrabb/lowkey/issues",
    "bin": {
-      "chup": "src/cli.js"
+      "lowkey": "src/cli.js"
    },
    "exports": {
       "types": "./src/index.d.ts",
-      "default": "./src/chup.js"
+      "default": "./src/lowkey.js"
    },
    "files": [
       "src"

@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // The command line: hide secrets, only point at them, or guard a prompt.
 import { readFileSync } from 'node:fs';
-import { find, hush } from './chup.js';
+import { find, hush } from './lowkey.js';
 
-const HELP = `chup: hides passwords and keys in any text
+const HELP = `lowkey: hides passwords and keys in any text
 
-  chup [file ...]          print the text with the secrets hidden
-  chup --check [file ...]  only say which lines, and exit with 1
-  chup --hook              for Claude Code: stop a prompt that holds one
+  lowkey [file ...]          print the text with the secrets hidden
+  lowkey --check [file ...]  only say which lines, and exit with 1
+  lowkey --hook              for Claude Code: stop a prompt that holds one
 
 Without a file it reads what you pipe in. Nothing leaves your computer.`;
 
@@ -38,7 +38,8 @@ function guard() {
       prompt = String(JSON.parse(readPipe()).prompt ?? '');
    } catch {
       // ----- a broken guard must be heard, but must not stop the work
-      console.error('chup could not read this prompt, so it did not check it.');
+      console.error('lowkey could not read this prompt, '
+         + 'so it did not check it.');
       return FOUND;
    }
    const lines = find(prompt);
@@ -82,6 +83,6 @@ function main(args) {
 try {
    process.exitCode = main(process.argv.slice(2));
 } catch (error) {
-   console.error(`chup: ${/** @type {Error} */ (error).message}`);
+   console.error(`lowkey: ${/** @type {Error} */ (error).message}`);
    process.exitCode = STOP;
 }
