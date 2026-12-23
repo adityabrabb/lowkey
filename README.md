@@ -81,7 +81,7 @@ is, gets through. So does one described in a way nobody thought of yet: if you
 find one, please open an issue with a made-up value. It would rather hide an
 ordinary word now and then than let a password pass.
 
-Made for [Dimaag](https://github.com/adityabrabb/dimaag), a second brain that
+Made for [Neurodrill](https://github.com/adityabrabb/neurodrill), a second brain that
 reads your chats and must not remember your passwords.
 
 MIT licence.
